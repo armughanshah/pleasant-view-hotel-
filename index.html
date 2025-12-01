@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pleasant View Hotel - Murree</title>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f7f7f7;
+      color: #333;
+    }
+    /* NAVBAR */
+    .navbar {
+      width: 100%;
+      padding: 20px 5%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(5px);
+    }
+    .logo {
+      color: #c5a46d;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 50px 5%;
+      margin-top: 60px;
+    }
+    .footer-content h3 {
+      color: #c5a46d;
+      margin-bottom: 10px;
+    }
+    .social-icons {
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    .social-icons a {
+      font-size: 1.5rem;
+      color: #c5a46d;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .social-icons a:hover {
+      color: white;
+    }
+    .copy {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* RESPONSIVE NAV */
+    @media(max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      background-image: url('https://images.unsplash.com/photo-1501117716987-c8e1ecb210c7?auto=format&fit=crop&w=1920&q=80');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .hero-content {
+      position: relative;
+      max-width: 700px;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+    .btn {
+      padding: 12px 30px;
+      background: #c5a46d;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+
+    /* ROOMS */
+    .section {
+      padding: 60px 5%;
+    }
+    .section h2 {
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+    .rooms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+    .room-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+      text-align: center;
+    }
+    .room-card img {
+      width: 100%;
+    }
+    .room-info {
+      padding: 20px;
+    }
+    .price {
+      color: #c5a46d;
+      font-weight: 600;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 50px 5%;
+    }
+    .contact input, .contact textarea {
+      width: 80%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+      box-sizing: border-box;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+      .btn { padding: 10px 22px; font-size: 0.9rem; }
+      .rooms { grid-template-columns: 1fr; }
+      .contact input, .contact textarea { width: 95%; }
+    }
+    @media (max-width: 480px) {
+      .hero { height: 80vh; }
+      .hero h1 { font-size: 1.8rem; }
+      .section { padding: 40px 4%; }
+    }
+
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.9s ease-out;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-1 { transition-delay: 0.2s; }
+    .delay-2 { transition-delay: 0.4s; }
+    .delay-3 { transition-delay: 0.6s; }
+
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Pleasant View Hotel</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#facilities">Facilities</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Welcome to Pleasant View Hotel</h1>
+      <p>Luxury Stay · Scenic Views of Murree · Premium Hospitality</p>
+      <a href="#rooms" class="btn">View Rooms</a>
+    </div>
+  </div>
+
+  <section class="section" id="rooms">
+    <h2 class="fade-up delay-1">Luxury Rooms</h2>
+    <div class="rooms fade-up delay-2">
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" />
+        <div class="room-info">
+          <h3>Deluxe King Room</h3>
+          <p class="price">PKR 14,999 / Night</p>
+        </div>
+      </div>
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" />
+        <div class="room-info">
+          <h3>Executive Suite</h3>
+          <p class="price">PKR 19,999 / Night</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="facilities">
+    <h2 class="fade-up delay-1">Facilities</h2>
+    <div class="rooms fade-up delay-2">
+      <div class="room-card"><h3>Free Wi-Fi</h3></div>
+      <div class="room-card"><h3>Parking</h3></div>
+      <div class="room-card"><h3>Restaurant</h3></div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2>Contact & Booking</h2>
+    <input type="text" placeholder="Your Name" />
+    <input type="email" placeholder="Your Email" />
+    <textarea rows="4" placeholder="Your Message"></textarea>
+    <button class="btn">Send Message</button>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content fade-up delay-1">
+      <h3>Pleasant View Hotel – Murree</h3>
+      <p>Luxury Stay • Scenic Views • Premium Hospitality</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+      <p class="copy">© 2025 Pleasant View Hotel. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const elements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    elements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
